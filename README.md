@@ -1,8 +1,6 @@
 # ets2la_capture
 
-In-process frame capture for Euro Truck Simulator 2 / American Truck Simulator.
-It hooks the game's own DirectX 11 `Present` call and publishes the frames the
-game renders to any number of C++ / Python clients through shared memory.
+ets2la_capture is a DLL plugin for Euro Truck Simulator 2 and American Truck Simulator that grabs every rendered frame in full resolution and shares it with any number of clients through shared memory, with each frame synchronized to the matching telemetry data and minimal latency for up to 10 clients at once.
 
 ## Build
 
