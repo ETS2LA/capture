@@ -19,7 +19,7 @@ MAX_READERS = 32
 READER_TIMEOUT_MS = 10000
 
 # Bump whenever ControlBlock/DataHeader layout or semantics change in any way.
-PROTOCOL_VERSION = 2
+PROTOCOL_VERSION = 3
 
 CTL_MAGIC = 0
 CTL_VERSION = 4
