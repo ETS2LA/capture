@@ -12,6 +12,7 @@ constexpr uint32_t kDataMagic = 0x32445445;     // "ETD2"
 
 // Bump whenever ControlBlock/DataHeader layout or semantics change in any way.
 constexpr uint32_t kProtocolVersion = 3;
+constexpr const char* kVersion = "1.2.1";
 
 constexpr uint32_t kSlotCount = 6;              // frames kept in the ring
 constexpr uint32_t kMaxReaders = 32;            // heartbeat table size
@@ -53,7 +54,7 @@ struct ControlBlock {
     uint64_t qpc_frequency;                 //  16
     uint32_t writer_pid;                    //  24
     uint32_t pad0;                          //  28
-    uint8_t pad1[32];                       //  32
+    char dll_version[32];                   //  32
     // cache line 1..: updated per frame by the writer
     std::atomic<uint32_t> generation;       //  64  data mapping currently in use
     std::atomic<uint32_t> capturing;        //  68  1 while the DLL is actively capturing
@@ -104,6 +105,7 @@ static_assert(offsetof(ControlBlock, version) == 4, "ControlBlock layout");
 static_assert(offsetof(ControlBlock, slot_count) == 8, "ControlBlock layout");
 static_assert(offsetof(ControlBlock, max_readers) == 12, "ControlBlock layout");
 static_assert(offsetof(ControlBlock, qpc_frequency) == 16, "ControlBlock layout");
+static_assert(offsetof(ControlBlock, dll_version) == 32, "ControlBlock layout");
 static_assert(offsetof(ControlBlock, generation) == 64, "ControlBlock layout");
 static_assert(offsetof(ControlBlock, latest_frame) == 72, "ControlBlock layout");
 static_assert(offsetof(ControlBlock, frames_published) == 80, "ControlBlock layout");

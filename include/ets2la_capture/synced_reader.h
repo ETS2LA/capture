@@ -46,6 +46,9 @@ public:
     const std::string& last_error() const {
         return error_.empty() ? frames_.last_error() : error_;
     }
+    VersionInfo version_info() const {
+        return frames_.version_info();
+    }
 
     // Blocks until a frame newer than the previous one returned by this reader
     // exists (or timeout) and copies the frame and its telemetry into `out`.
