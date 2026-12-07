@@ -1,3 +1,5 @@
+__version__ = "1.2.2"
+
 from typing import TYPE_CHECKING
 
 from .frame_reader import Frame, FrameReader
@@ -5,7 +7,6 @@ from .frame_reader import Frame, FrameReader
 if TYPE_CHECKING:
     from .synced_reader import SyncedFrame, SyncedReader
 
-__version__ = "1.2.1"
 __all__ = ["Frame", "FrameReader", "SyncedFrame", "SyncedReader", "__version__"]
 
 
